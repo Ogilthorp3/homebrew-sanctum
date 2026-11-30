@@ -3,20 +3,13 @@ class SanctumCli < Formula
 
   desc "Unified terminal binary for Sanctum (beta) — router, wizard, doctor"
   homepage "https://github.com/Ogilthorp3/sanctum-cli"
-  url "https://github.com/Ogilthorp3/sanctum-cli/releases/download/v1.0.11/sanctum_cli-1.0.11.tar.gz"
-  sha256 "d43b9c36a197ff2a3f1b1a192439a6511722c6ef9207d42830b59e90d4cc6453"
+  url "https://github.com/Ogilthorp3/sanctum-cli/releases/download/v1.0.12/sanctum_cli-1.0.12.tar.gz"
+  sha256 "e98ad3c2301bc410a0714a519a29c3a95b607794434520cba083b57231c1de88"
   # FSL-1.1-Apache-2.0 (Functional Source License, Apache 2.0 future grant;
   # SPDX ID: FSL-1.1-ALv2). Homebrew's SPDX check rejects "FSL-1.1-Apache-2.0"
   # verbatim, so keep :cannot_represent here.
   license :cannot_represent
   head "https://github.com/Ogilthorp3/sanctum-cli.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/Ogilthorp3/homebrew-sanctum/releases/download/bottles-v1.0.11"
-    sha256 cellar: :any, arm64_golden_gate: "9a4a3eee7b731639c7ac1a1dcceed1497047021aa53c71eb2342dd10053ee1a8"
-    sha256 cellar: :any, arm64_sequoia:     "b06fb4367eb8082fc07322ed503360da66bc3c8b36ee96227cd3b5b868743a57"
-    sha256 cellar: :any, arm64_tahoe:       "59f00ff8818615dd18735027bd833c15182959ff2c7c59dd1775c17ebecfbd4e"
-  end
 
   depends_on "maturin" => :build
   depends_on "pkgconf" => :build
