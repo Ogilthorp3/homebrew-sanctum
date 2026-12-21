@@ -13,14 +13,14 @@ visible to everyone and can put users at risk before a fix ships.
 Instead, report privately through either:
 
 - **GitHub Security Advisories** — the preferred channel. Open a draft advisory
-  at <https://github.com/Ogilthorp3/homebrew-sanctum/security/advisories/new>
-  (or <https://github.com/Ogilthorp3/sanctum-cli/security/advisories/new> for
+  at <https://github.com/sanctum-haus/homebrew-sanctum/security/advisories/new>
+  (or <https://github.com/sanctum-haus/sanctum-cli/security/advisories/new> for
   issues in `sanctum-cli` itself).
 - **Email** — `security@sanctum.run`.
 
 Please include:
 
-- The affected formula and commit or tag (`brew info ogilthorp3/sanctum/sanctum-cli`).
+- The affected formula and commit or tag (`brew info sanctum-haus/sanctum/sanctum-cli`).
 - Your macOS version and Homebrew version (`brew --version`).
 - A clear description of the issue, reproduction steps, and impact.
 
@@ -54,4 +54,4 @@ Out of scope:
 - Vulnerabilities inside upstream PyPI or Homebrew core dependencies (please
   report upstream and notify us so we can bump our pins).
 - Issues inside `sanctum-cli` runtime code — report those in
-  [Ogilthorp3/sanctum-cli](https://github.com/Ogilthorp3/sanctum-cli/security/advisories/new).
+  [sanctum-haus/sanctum-cli](https://github.com/sanctum-haus/sanctum-cli/security/advisories/new).

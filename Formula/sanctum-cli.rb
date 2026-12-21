@@ -2,21 +2,14 @@ class SanctumCli < Formula
   include Language::Python::Virtualenv
 
   desc "Unified terminal binary for Sanctum (beta) — router, wizard, doctor"
-  homepage "https://github.com/Ogilthorp3/sanctum-cli"
-  url "https://github.com/Ogilthorp3/sanctum-cli/releases/download/v1.0.21/sanctum_cli-1.0.21.tar.gz"
-  sha256 "9220c38e508d55501715f220d09c1c6245317ea2de0c20af99a3fea8bc720217"
+  homepage "https://github.com/sanctum-haus/sanctum-cli"
+  url "https://github.com/sanctum-haus/sanctum-cli/releases/download/v1.0.22/sanctum_cli-1.0.22.tar.gz"
+  sha256 "d353a1b1a66567227f9b7b87b70d6a98a2f1d0d8b5c0562af33e68d2697dea69"
   # FSL-1.1-Apache-2.0 (Functional Source License, Apache 2.0 future grant;
   # SPDX ID: FSL-1.1-ALv2). Homebrew's SPDX check rejects "FSL-1.1-Apache-2.0"
   # verbatim, so keep :cannot_represent here.
   license :cannot_represent
-  head "https://github.com/Ogilthorp3/sanctum-cli.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/Ogilthorp3/homebrew-sanctum/releases/download/bottles-v1.0.21"
-    sha256 cellar: :any, arm64_golden_gate: "c1ae0511908fe3947ae2f2e16f41c91b1b9537b630cdf7bd2ad394bbba239d5e"
-    sha256 cellar: :any, arm64_sequoia:     "97b3a4789fa61a9ab571ed06bb34ebbb8b43b808451ce50351788f9fb833992a"
-    sha256 cellar: :any, arm64_tahoe:       "194042b7ee986670fd5db0faaf197363e6219e419074655d692369e4be5fe9bc"
-  end
+  head "https://github.com/sanctum-haus/sanctum-cli.git", branch: "main"
 
   depends_on "maturin" => :build
   depends_on "pkgconf" => :build
@@ -449,7 +442,7 @@ class SanctumCli < Formula
   def caveats
     <<~EOS
       Sanctum 1.0 is in public beta — looking for beta users and feedback:
-        https://github.com/Ogilthorp3/sanctum-cli/issues
+        https://github.com/sanctum-haus/sanctum-cli/issues
     EOS
   end
 

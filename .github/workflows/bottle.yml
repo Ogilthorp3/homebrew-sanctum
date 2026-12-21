@@ -34,13 +34,13 @@ jobs:
         run: |
           set -euo pipefail
           VER="${{ inputs.version }}"
-          ROOT_URL="https://github.com/Ogilthorp3/homebrew-sanctum/releases/download/bottles-v${VER}"
-          brew tap-new ogilthorp3/sanctum --no-git
-          cp ./Formula/sanctum-cli.rb "$(brew --repository ogilthorp3/sanctum)/Formula/sanctum-cli.rb"
-          brew install --build-bottle ogilthorp3/sanctum/sanctum-cli
-          brew test ogilthorp3/sanctum/sanctum-cli
+          ROOT_URL="https://github.com/sanctum-haus/homebrew-sanctum/releases/download/bottles-v${VER}"
+          brew tap-new sanctum-haus/sanctum --no-git
+          cp ./Formula/sanctum-cli.rb "$(brew --repository sanctum-haus/sanctum)/Formula/sanctum-cli.rb"
+          brew install --build-bottle sanctum-haus/sanctum/sanctum-cli
+          brew test sanctum-haus/sanctum/sanctum-cli
           mkdir -p dist-bottles && cd dist-bottles
-          brew bottle --force-core-tap --no-rebuild --json --root-url="$ROOT_URL" ogilthorp3/sanctum/sanctum-cli
+          brew bottle --force-core-tap --no-rebuild --json --root-url="$ROOT_URL" sanctum-haus/sanctum/sanctum-cli
           ls -la
 
       - name: Upload bottle artifact

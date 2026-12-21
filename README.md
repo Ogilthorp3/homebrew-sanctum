@@ -6,7 +6,7 @@ AI platform that runs on your own hardware.
 ## Install
 
 ```sh
-brew tap ogilthorp3/sanctum
+brew tap sanctum-haus/sanctum
 brew install sanctum-cli
 ```
 
@@ -25,7 +25,7 @@ sanctum doctor          # honest health across the LaunchAgent constellation
 
 Source and full documentation:
 
-- **CLI** — <https://github.com/Ogilthorp3/sanctum-cli>
+- **CLI** — <https://github.com/sanctum-haus/sanctum-cli>
 - **Docs** — <https://sanctum.run>
 - **Project** — <https://sanctum.haus>
 
@@ -39,12 +39,12 @@ grant; SPDX ID: `FSL-1.1-ALv2`). Because Homebrew's SPDX check does not accept
 — see the formula for the note.
 
 Read the licence in the [sanctum-cli
-repository](https://github.com/Ogilthorp3/sanctum-cli/blob/main/LICENSE) before
+repository](https://github.com/sanctum-haus/sanctum-cli/blob/main/LICENSE) before
 redistributing.
 
 ## Security
 
 See [`SECURITY.md`](./SECURITY.md) for our vulnerability disclosure policy and
 supply-chain posture. Report vulnerabilities privately to `security@sanctum.run`
-or through [GitHub Security Advisories](https://github.com/Ogilthorp3/homebrew-sanctum/security/advisories/new) —
+or through [GitHub Security Advisories](https://github.com/sanctum-haus/homebrew-sanctum/security/advisories/new) —
 not as a public issue.
