@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   install:
-    runs-on: macos-latest
+    runs-on: macos-26
     timeout-minutes: 30
     env:
       HOMEBREW_NO_ANALYTICS: "1"
