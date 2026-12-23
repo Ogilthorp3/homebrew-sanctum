@@ -6,8 +6,7 @@ AI platform that runs on your own hardware.
 ## Install
 
 ```sh
-brew tap sanctum-haus/sanctum
-brew install sanctum-cli
+brew install sanctum-haus/sanctum/sanctum-cli
 ```
 
 Then:
