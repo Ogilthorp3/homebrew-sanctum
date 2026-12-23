@@ -1,0 +1,64 @@
+name: Suite on older macOS
+
+# The Rust suite is packed on a Mac with a new macOS. This job starts the published programs on
+# the oldest macOS that Sanctum promises, and on the one after it. See tools/suite-check.sh.
+# It runs for each new rust-v* release, before the update feed names that release.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "rust-vN.N.N. Empty: the newest suite."
+        required: false
+        default: ""
+  pull_request:
+    paths:
+      - tools/**
+      - .github/workflows/suite-check.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event_name != 'release' || startsWith(github.event.release.tag_name, 'rust-v')
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Which suite
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASKED: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          set -euo pipefail
+          tag="$ASKED"
+          if [ -z "$tag" ]; then
+            tag="$(gh release list -R "$GITHUB_REPOSITORY" --limit 100 --json tagName --jq '[.[].tagName | select(startswith("rust-v"))][0]')"
+          fi
+          [[ "$tag" =~ ^rust-v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+
+      - name: Start it on this macOS
+        run: bash tools/suite-check.sh "$TAG" "$RUNNER_TEMP/suite-check"
+
+      - name: Keep the logs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: logs-${{ matrix.os }}
+          path: ${{ runner.temp }}/suite-check/logs
+          if-no-files-found: ignore
