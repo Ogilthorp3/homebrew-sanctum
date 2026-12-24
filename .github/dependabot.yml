@@ -1,0 +1,10 @@
+# Once a week, 1 pull request for the actions. The formula follows the releases of sanctum-cli.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

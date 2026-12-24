@@ -1,0 +1,8 @@
+homebrew-sanctum
+Copyright 2026 Bertrand Nepveu
+
+The files in this repository are licensed under the Apache License,
+Version 2.0. See LICENSE.
+
+sanctum-cli, which the formula installs, has its own license:
+https://github.com/sanctum-haus/sanctum-cli/blob/main/LICENSE
