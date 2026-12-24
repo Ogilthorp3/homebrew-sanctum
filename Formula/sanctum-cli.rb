@@ -3,19 +3,13 @@ class SanctumCli < Formula
 
   desc "Private AI council on your own Mac, with an encrypted backup"
   homepage "https://github.com/sanctum-haus/sanctum-cli"
-  url "https://github.com/sanctum-haus/sanctum-cli/releases/download/v1.0.24/sanctum_cli-1.0.24.tar.gz"
-  sha256 "bf3013afc4c009e513db56e87a2a85cc78ee05c7c8ebae5c44f94cc9c533f418"
+  url "https://github.com/sanctum-haus/sanctum-cli/releases/download/v1.0.25/sanctum_cli-1.0.25.tar.gz"
+  sha256 "5ab0aa5f86c4a92573cd29d05f0a24cf1ad8f747590d7f59ef9a1f742ac34fb3"
   # FSL-1.1-Apache-2.0 (Functional Source License, Apache 2.0 future grant;
   # SPDX ID: FSL-1.1-ALv2). Homebrew's SPDX check rejects "FSL-1.1-Apache-2.0"
   # verbatim, so keep :cannot_represent here.
   license :cannot_represent
   head "https://github.com/sanctum-haus/sanctum-cli.git", branch: "main"
-
-  bottle do
-    root_url "https://github.com/sanctum-haus/homebrew-sanctum/releases/download/bottles-v1.0.24"
-    sha256 cellar: :any, arm64_tahoe:   "bcfde9da3f596b0123a3bbca9e5f975be274ad2d0a5d05df949cf8eeb8531242"
-    sha256 cellar: :any, arm64_sequoia: "229f63ee9ebc896aafd93afddb39e6003b3e9a7e3fa21806d83aece65ee72b74"
-  end
 
   depends_on "maturin" => :build
   depends_on "pkgconf" => :build
@@ -125,7 +119,7 @@ class SanctumCli < Formula
     sha256 "94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322"
   end
 
-  # Pinned macOS runtime dependencies matching the uv.lock of sanctum-cli v1.0.24
+  # Pinned macOS runtime dependencies matching the uv.lock of sanctum-cli v1.0.25
   resource "aiohappyeyeballs" do
     url "https://files.pythonhosted.org/packages/ce/f4/eec0465c2f67b2664688d0240b3212d5196fd89e741df67ddb81f8d35658/aiohappyeyeballs-2.7.1.tar.gz"
     sha256 "065665c041c42a5938ed220bdcd7230f22527fbec085e1853d2402c8a3615d9d"
