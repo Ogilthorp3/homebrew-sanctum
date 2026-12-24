@@ -1,7 +1,7 @@
 class SanctumCli < Formula
   include Language::Python::Virtualenv
 
-  desc "Unified terminal binary for Sanctum (beta) — router, wizard, doctor"
+  desc "Private AI council on your own Mac, with an encrypted backup"
   homepage "https://github.com/sanctum-haus/sanctum-cli"
   url "https://github.com/sanctum-haus/sanctum-cli/releases/download/v1.0.24/sanctum_cli-1.0.24.tar.gz"
   sha256 "bf3013afc4c009e513db56e87a2a85cc78ee05c7c8ebae5c44f94cc9c533f418"
