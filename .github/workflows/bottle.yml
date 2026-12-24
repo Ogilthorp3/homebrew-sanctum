@@ -1,9 +1,12 @@
 name: Build Homebrew Bottles
 
-# Builds pre-compiled Apple Silicon Homebrew bottles for Formula/sanctum-cli.rb
-# on macOS arm64 runners (macos-15 -> arm64_sequoia, macos-26 -> arm64_tahoe)
-# and uploads them to a $0 GitHub Release (`bottles-v<version>`) so
-# `brew install sanctum-cli` completes in ~4 seconds instead of ~3.5 minutes.
+# Builds the Homebrew bottles of Formula/sanctum-cli.rb for Apple Silicon
+# (macos-15 -> arm64_sequoia, macos-26 -> arm64_tahoe) and puts them on the
+# release `bottles-v<version>`. With a bottle, `brew install sanctum-cli` takes
+# seconds; without one, it builds everything on the Mac of the user.
+#
+# The publish job runs on Linux: it only moves files. When it did not run, start
+# this workflow again with `from_run`, and nothing is built a second time.
 
 on:
   workflow_dispatch:
@@ -12,12 +15,18 @@ on:
         description: "sanctum-cli version (e.g. 1.0.4)"
         required: true
         type: string
+      from_run:
+        description: "Publish the bottles of this earlier run, build nothing (run ID)"
+        required: false
+        default: ""
+        type: string
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   bottle:
+    if: ${{ inputs.from_run == '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -27,13 +36,14 @@ jobs:
     env:
       HOMEBREW_NO_ANALYTICS: "1"
       HOMEBREW_NO_INSTALL_CLEANUP: "1"
+      VER: ${{ inputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Stage formula in local tap and build bottle
         run: |
           set -euo pipefail
-          VER="${{ inputs.version }}"
+          [[ "$VER" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           ROOT_URL="https://github.com/sanctum-haus/homebrew-sanctum/releases/download/bottles-v${VER}"
           brew tap-new sanctum-haus/sanctum --no-git
           cp ./Formula/sanctum-cli.rb "$(brew --repository sanctum-haus/sanctum)/Formula/sanctum-cli.rb"
@@ -51,31 +61,47 @@ jobs:
 
   publish:
     needs: bottle
-    if: ${{ !cancelled() && (needs.bottle.result == 'success' || needs.bottle.result == 'failure') }}
-    runs-on: macos-15
+    if: ${{ !cancelled() && (needs.bottle.result == 'success' || needs.bottle.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VER: ${{ inputs.version }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - name: Get the bottles
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: all-bottles
           merge-multiple: true
+          run-id: ${{ inputs.from_run || github.run_id }}
+          github-token: ${{ github.token }}
 
-      - name: Publish bottles to GitHub Release ($0)
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Both bottles are of this version
+        working-directory: all-bottles
         run: |
           set -euo pipefail
-          VER="${{ inputs.version }}"
-          TAG="bottles-v${VER}"
-          cd all-bottles
-          for f in *--*.bottle.tar.gz; do
-            clean="${f/--/-}"
-            [ "$f" = "$clean" ] || mv "$f" "$clean"
+          [[ "$VER" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          for tag in arm64_sequoia arm64_tahoe; do
+            f="sanctum-cli--$VER.$tag.bottle"
+            want="$(jq -r --arg tag "$tag" '.[].bottle.tags[$tag].sha256' "$f.json")"
+            echo "$want  $f.tar.gz" | sha256sum --check --strict
+            mv "$f.tar.gz" "sanctum-cli-$VER.$tag.bottle.tar.gz"
           done
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" *.bottle.tar.gz *.bottle.json --clobber
-          else
-            gh release create "$TAG" *.bottle.tar.gz *.bottle.json \
-              --title "Homebrew Bottles — sanctum-cli v${VER}" \
-              --notes "Pre-compiled Apple Silicon Homebrew bottles for \`sanctum-cli v${VER}\`."
+          ls -l
+
+      - name: Put them on the release
+        working-directory: all-bottles
+        run: |
+          set -euo pipefail
+          tag="bottles-v$VER"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "The release $tag exists. A published bottle never changes."
+            exit 1
           fi
+          gh release create "$tag" ./*.bottle.tar.gz ./*.bottle.json --latest=false \
+            --title "Homebrew bottles for sanctum-cli $VER" \
+            --notes "Ready-made files for \`brew install\` on Macs with Apple Silicon. You do not need to download them yourself. The release notes are at https://github.com/sanctum-haus/sanctum-cli/releases/tag/v$VER."
